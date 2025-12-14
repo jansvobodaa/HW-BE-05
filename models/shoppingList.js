@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const uuid = require('uuid');
+const uuidv4 = uuid.v4; 
 
 const itemSchema = new mongoose.Schema({
     id: { type: String, required: true, default: () => uuidv4() },

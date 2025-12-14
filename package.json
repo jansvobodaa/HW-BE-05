@@ -2,11 +2,12 @@
   "name": "hw03-be",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "TEST_MODE=true node server.js",
-    "test": "NODE_ENV=test node server.js"
+    "test": "jest",
+    "test:watch": "jest --watch"
   },
   "keywords": [],
   "author": "",
@@ -18,5 +19,14 @@
     "joi": "^18.0.2",
     "mongoose": "^9.0.0",
     "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFilesAfterEnv": ["<rootDir>/tests/jest.setup.js"],
+    "testMatch": ["**/tests/**/*.test.js"]
   }
 }

@@ -18,12 +18,16 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-mongoose.connect('mongodb://localhost:27017/shoppinglists')
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('MongoDB error:', err));
+module.exports = app;
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server runs on port ${PORT}`);
-  console.log(`TEST MODE: ${process.env.TEST_MODE === 'true' ? 'enabled' : 'disabled'}`);
-});
+if (require.main === module) {
+  mongoose.connect('mongodb://localhost:27017/shoppinglists')
+    .then(() => console.log('MongoDB connected'))
+    .catch(err => console.error('MongoDB error:', err));
+
+  const PORT = 3000;
+  app.listen(PORT, () => {
+    console.log(`Server runs on port ${PORT}`);
+    console.log(`TEST MODE: ${process.env.TEST_MODE === 'true' ? 'enabled' : 'disabled'}`);
+  });
+}

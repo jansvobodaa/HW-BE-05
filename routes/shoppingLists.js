@@ -41,6 +41,6 @@ router.delete("/:id/members/me", authorize([profiles.MEMBER]), shoppingListContr
 router.patch("/:id/items/:itemID", authorize([profiles.OWNER, profiles.MEMBER]), shoppingListController.markItemAsBought);
 
 // getShoppingListDetails - user
-router.get("/:id", authorize([profiles.USER]), shoppingListController.getShoppingListDetails);
+router.get("/:id", authorize([profiles.OWNER, profiles.MEMBER, profiles.USER]), shoppingListController.getShoppingListDetails);
 
 module.exports = router;
